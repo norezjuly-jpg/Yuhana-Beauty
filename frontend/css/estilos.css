@@ -1,0 +1,14 @@
+:root {
+    --rosa-claro: #fff5f8;
+    --lavanda: #eadcf8;
+    --lila: #8e5aa8;
+    --morado: #6f4b7e;
+    --blanco: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--rosa-claro);
+    color: var(--morado);
+}

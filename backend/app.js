@@ -3,12 +3,14 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const conectarDB = require('./config/db');
+const productoRoutes = require('./routes/productoRoutes');
 
 const app = express();
 
 // Middlewares
 app.use(cors());
 app.use(express.json());
+app.use('/productos', productoRoutes);
 
 // aqui esta la Ruta principal de prueba
 app.get('/', (req, res) => {

@@ -113,3 +113,4 @@ function mostrarDetalle(producto) {
 
 // Cargar el producto seleccionado
 cargarDetalle();
+

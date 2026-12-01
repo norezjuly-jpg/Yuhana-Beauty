@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | Yuhana Beauty</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header class="admin-header">
+
+        <div class="admin-logo">
+            Yuhana Beauty
+            <span>Panel administrativo</span>
+        </div>
+
+        <div class="admin-perfil">
+            👤 Administrador
+        </div>
+
+    </header>
+
+    <div class="admin-layout">
+
+        <!-- Menú lateral -->
+        <aside class="sidebar">
+
+            <p class="menu-titulo">ADMINISTRACIÓN</p>
+
+            <nav class="menu-admin">
+
+                <button class="menu-item activo"
+                        data-seccion="inicio">
+                    🏠 Inicio
+                </button>
+
+                <button class="menu-item"
+                        data-seccion="productos">
+                    📦 Productos
+                </button>
+
+                <button class="menu-item"
+                        data-seccion="pedidos">
+                    🛍️ Pedidos
+                </button>
+
+                <a href="../index.html" class="menu-item">
+                    ✨ Ver tienda
+                </a>
+
+                <button id="cerrarSesion" class="menu-item">
+                    🚪 Cerrar sesión
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="admin-contenido">
+
+            <!-- Dashboard -->
+            <section id="inicio" class="seccion-admin">
+
+                <div class="bienvenida">
+                    <h1>Panel administrativo</h1>
+
+                    <p>
+                        Bienvenida a la administración de
+                        Yuhana Beauty.
+                    </p>
+                </div>
+
+                <div class="estadisticas">
+
+                    <article class="estadistica">
+                        <span>📦</span>
+                        <h2 id="totalProductos">—</h2>
+                        <p>Productos registrados</p>
+                    </article>
+
+                    <article class="estadistica">
+                        <span>🏷️</span>
+                        <h2 id="totalCategorias">—</h2>
+                        <p>Categorías</p>
+                    </article>
+
+                    <article class="estadistica">
+                        <span>📊</span>
+                        <h2 id="totalStock">—</h2>
+                        <p>Unidades en stock</p>
+                    </article>
+
+                    <article class="estadistica">
+                        <span>🛍️</span>
+                        <h2 id="totalPedidos">—</h2>
+                        <p>Pedidos registrados</p>
+                    </article>
+
+                </div>
+
+                <div class="mensaje-bienvenida">
+
+                    <h2>Gestiona tu tienda en un solo lugar</h2>
+
+                    <p>
+                        Administra tus productos, controla el
+                        inventario y consulta los pedidos
+                        de tus clientes.
+                    </p>
+
+                    <img src="../img/coleccion-yuhana.png"
+                         alt="Colección Yuhana Beauty">
+
+                </div>
+
+            </section>
+
+            <!-- Gestión de productos -->
+            <section id="productos"
+                     class="seccion-admin" hidden>
+
+                <div class="seccion-encabezado">
+
+                    <div>
+                        <h1>Gestión de productos</h1>
+                        <p>Administra el catálogo de la tienda.</p>
+                    </div>
+
+                    <button id="nuevoProducto"
+                            class="btn-primario">
+                        + Nuevo producto
+                    </button>
+
+                </div>
+
+                <div class="tabla-contenedor">
+
+                    <table class="tabla-admin">
+
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaProductos">
+                            <tr>
+                                <td colspan="6">
+                                    Cargando productos...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Gestión de pedidos -->
+            <section id="pedidos"
+                     class="seccion-admin" hidden>
+
+                <h1>Gestión de pedidos</h1>
+
+                <p>
+                    Consulta los pedidos y actualiza
+                    sus estados.
+                </p>
+
+                <div class="tabla-contenedor">
+
+                    <table class="tabla-admin">
+
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaPedidos">
+                            <tr>
+                                <td colspan="6">
+                                    Integración pendiente.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Modal de registro y edición de productos -->
+
+<div id="modalProducto" class="modal" hidden>
+
+    <div class="modal-contenido"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloModal">
+
+        <div class="modal-encabezado">
+
+            <h2 id="tituloModal">Nuevo producto</h2>
+
+            <button type="button"
+                    id="cerrarModal"
+                    class="cerrar-modal"
+                    aria-label="Cerrar formulario">
+                &times;
+            </button>
+
+        </div>
+
+        <p class="modal-descripcion">
+            Completa la información del producto.
+        </p>
+
+        <form id="formProducto">
+
+            <input type="hidden" id="productoId">
+
+            <div class="campo-formulario">
+
+                <label for="nombre">Nombre del producto</label>
+
+                <input type="text"
+                       id="nombre"
+                       placeholder="Ej. Labial Velvet Rose"
+                       required>
+
+            </div>
+
+            <div class="campo-formulario">
+
+                <label for="descripcion">Descripción</label>
+
+                <textarea id="descripcion"
+                          rows="3"
+                          placeholder="Describe el producto..."
+                          required></textarea>
+
+            </div>
+
+            <div class="formulario-grid">
+
+                <div class="campo-formulario">
+
+                    <label for="precio">Precio (RD$)</label>
+
+                    <input type="number"
+                           id="precio"
+                           min="0.01"
+                           step="0.01"
+                           required>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="stock">Stock disponible</label>
+
+                    <input type="number"
+                           id="stock"
+                           min="0"
+                           step="1"
+                           required>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="categoria">Categoría</label>
+
+                    <select id="categoria" required>
+
+                        <option value="">
+                            Seleccionar categoría
+                        </option>
+
+                        <option value="Labiales">Labiales</option>
+                        <option value="Rostro">Rostro</option>
+                        <option value="Ojos">Ojos</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="imagen">Imagen del producto</label>
+
+                    <input type="text"
+                           id="imagen"
+                           placeholder="img/producto.jpg"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="vista-previa">
+
+                <p id="textoVistaPrevia">
+                    Vista previa de la imagen
+                </p>
+
+                <img id="imagenPrevia"
+                     alt="Vista previa del producto"
+                     hidden>
+
+            </div>
+
+            <p id="mensajeFormulario"
+               role="status"
+               aria-live="polite"></p>
+
+            <div class="modal-acciones">
+
+                <button type="button"
+                        id="cancelarProducto"
+                        class="btn-secundario">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        class="btn-primario">
+                    Guardar producto
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>

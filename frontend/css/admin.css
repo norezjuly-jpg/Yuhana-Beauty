@@ -611,3 +611,83 @@ button:disabled {
     padding: 12px 0;
     z-index: 2;
 }
+
+/* Notificaciones personalizadas */
+
+.contenedor-notificaciones {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 350px;
+    max-width: calc(100vw - 50px);
+}
+
+.notificacion {
+    background: var(--blanco);
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(64, 53, 69, 0.18);
+    border-left: 5px solid var(--morado);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: aparecerNotificacion 0.3s ease;
+}
+
+.notificacion.exito {
+    border-left-color: #287a50;
+}
+
+.notificacion.error {
+    border-left-color: #b94c65;
+}
+
+.notificacion-icono {
+    font-size: 25px;
+}
+
+.notificacion-contenido {
+    flex: 1;
+}
+
+.notificacion h4 {
+    color: var(--morado-oscuro);
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.notificacion p {
+    font-size: 13px;
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+.notificacion-cerrar {
+    background: transparent;
+    border: none;
+    color: var(--morado-oscuro);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+@keyframes aparecerNotificacion {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notificacion {
+        animation: none;
+    }
+}

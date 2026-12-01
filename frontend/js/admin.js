@@ -334,7 +334,7 @@ formProducto.addEventListener('submit', async (evento) => {
 
         await cargarProductos();
 
-        alert(
+        mostrarNotificacion(
             esEdicion
             ? 'Producto actualizado correctamente.'
             : 'Producto registrado correctamente.'
@@ -448,11 +448,11 @@ tablaProductos.addEventListener('click', async (evento) => {
 
         await cargarProductos();
 
-        alert('Producto eliminado correctamente.');
+       mostrarNotificacion('Producto eliminado correctamente.');
 
     } catch (error) {
 
-        alert(error.message);
+        mostrarNotificacion(error.message, 'error');
 
     } finally {
 
@@ -461,3 +461,51 @@ tablaProductos.addEventListener('click', async (evento) => {
     }
 
 });
+
+// Notificaciones personalizadas
+function mostrarNotificacion(mensaje, tipo = 'exito') {
+
+    const contenedor = document.getElementById(
+        'contenedorNotificaciones'
+    );
+
+    const notificacion = document.createElement('div');
+
+    notificacion.className = `notificacion ${tipo}`;
+
+    notificacion.innerHTML = `
+        <span class="notificacion-icono"></span>
+
+        <div class="notificacion-contenido">
+            <h4></h4>
+            <p></p>
+        </div>
+
+        <button class="notificacion-cerrar"
+                aria-label="Cerrar notificación">
+            &times;
+        </button>
+    `;
+
+    notificacion.querySelector('.notificacion-icono').textContent =
+        tipo === 'exito' ? '✅' : '⚠️';
+
+    notificacion.querySelector('h4').textContent =
+        tipo === 'exito'
+            ? 'Operación exitosa'
+            : 'Ha ocurrido un error';
+
+    notificacion.querySelector('p').textContent = mensaje;
+
+    notificacion.querySelector('.notificacion-cerrar')
+        .addEventListener('click', () => {
+            notificacion.remove();
+        });
+
+    contenedor.appendChild(notificacion);
+
+    // Desaparece automáticamente después de 5 segundos
+    setTimeout(() => {
+        notificacion.remove();
+    }, 5000);
+}

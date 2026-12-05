@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const mongoose = require('mongoose');
 const Producto = require('./models/Producto');
+const User = require('./models/User');
 
 // Catálogo inicial de Yuhana Beauty
 const productos = [
@@ -87,6 +88,22 @@ const productos = [
     }
 ];
 
+// Usuarios de prueba (la contraseña se encripta con bcrypt al guardar)
+const usuarios = [
+    {
+        nombre: 'Administrador Yuhana',
+        email: 'admin@yuhana.com',
+        password: 'Admin123*',
+        rol: 'admin'
+    },
+    {
+        nombre: 'Cliente Demo',
+        email: 'cliente@yuhana.com',
+        password: 'Cliente123*',
+        rol: 'cliente'
+    }
+];
+
 // Inicializar la base de datos
 async function ejecutarSeed() {
 
@@ -118,6 +135,16 @@ async function ejecutarSeed() {
 
         console.log('Seed de productos completado');
 
+        // Limpiar y crear los usuarios de prueba
+        await User.deleteMany({});
+
+        // create() (no insertMany) para que se ejecute el hash de bcrypt
+        for (const datos of usuarios) {
+            await User.create(datos);
+        }
+
+        console.log('Usuarios de prueba creados (admin y cliente)');
+
     } catch (error) {
 
         console.error('Error al ejecutar el seed:', error.message);
@@ -132,3 +159,5 @@ async function ejecutarSeed() {
 
     }
 }
+
+ejecutarSeed();

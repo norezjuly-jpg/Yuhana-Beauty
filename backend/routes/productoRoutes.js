@@ -9,13 +9,15 @@ const {
     eliminarProducto
 } = require('../controllers/productoController');
 
+const { proteger, soloAdmin } = require('../middlewares/auth');
+
 // Rutas públicas
 router.get('/', obtenerProductos);
 router.get('/:id', obtenerProductoPorId);
 
-// Rutas administrativas (protección JWT pendiente)
-router.post('/', crearProducto);
-router.put('/:id', actualizarProducto);
-router.delete('/:id', eliminarProducto);
+// Rutas administrativas (solo admin con JWT)
+router.post('/', proteger, soloAdmin, crearProducto);
+router.put('/:id', proteger, soloAdmin, actualizarProducto);
+router.delete('/:id', proteger, soloAdmin, eliminarProducto);
 
 module.exports = router;

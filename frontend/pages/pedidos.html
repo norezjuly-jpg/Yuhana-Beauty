@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis pedidos - Yuhana Beauty</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <div id="nav-sesion"></div>
+  <main class="auth-box">
+    <h1>Mis pedidos</h1>
+    <div id="pedidos">Cargando...</div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script>
+    (async () => {
+      const cont = document.getElementById('pedidos');
+      if (!Sesion.token()) { location.href = 'login.html'; return; }
+      try {
+        const pedidos = await peticion('/api/pedidos/mis-pedidos');
+        if (!pedidos.length) { cont.innerHTML = '<p>Aún no tienes pedidos.</p>'; return; }
+        cont.innerHTML = pedidos.map(p => `
+          <section class="pedido">
+            <h3>Pedido del ${new Date(p.createdAt).toLocaleDateString('es-DO')} — ${esc(p.estado)}</h3>
+            <ul>${p.items.map(i => `<li>${esc(i.nombre)} x${i.cantidad} — $${i.precio * i.cantidad}</li>`).join('')}</ul>
+            <strong>Total: $${p.total}</strong>
+          </section>`).join('');
+      } catch (err) {
+        cont.innerHTML = `<p style="color:red">${esc(err.message)}</p>`;
+        if (/Token|autenticado/i.test(err.message)) { Sesion.cerrar(); location.href = 'login.html'; }
+      }
+    })();
+  </script>
+</body>
+</html>

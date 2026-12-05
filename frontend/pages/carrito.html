@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito - Yuhana Beauty</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <div id="nav-sesion"></div>
+  <main class="auth-box">
+    <h1>Mi carrito</h1>
+    <div id="lista"></div>
+    <h2 id="total"></h2>
+    <button id="btn-confirmar">Confirmar pedido</button>
+    <p id="mensaje"></p>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script>
+    const lista = document.getElementById('lista');
+    const msg = document.getElementById('mensaje');
+
+    function pintar() {
+      const items = Carrito.obtener();
+      if (!items.length) {
+        lista.innerHTML = '<p>Tu carrito está vacío.</p>';
+        document.getElementById('total').textContent = '';
+        document.getElementById('btn-confirmar').style.display = 'none';
+        return;
+      }
+      document.getElementById('btn-confirmar').style.display = '';
+      lista.innerHTML = items.map(i => `
+        <div class="item-carrito">
+          <strong>${esc(i.nombre)}</strong> — $${i.precio}
+          <button data-acc="menos" data-id="${esc(i.producto)}">−</button>
+          ${i.cantidad}
+          <button data-acc="mas" data-id="${esc(i.producto)}">+</button>
+          <button data-acc="quitar" data-id="${esc(i.producto)}">Eliminar</button>
+        </div>`).join('');
+      document.getElementById('total').textContent = 'Total: $' + Carrito.total();
+    }
+
+    lista.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const id = b.dataset.id;
+      if (b.dataset.acc === 'mas') Carrito.cambiar(id, 1);
+      if (b.dataset.acc === 'menos') Carrito.cambiar(id, -1);
+      if (b.dataset.acc === 'quitar') Carrito.quitar(id);
+      pintar();
+    });
+
+    document.getElementById('btn-confirmar').addEventListener('click', async () => {
+      if (!Sesion.token()) { location.href = 'login.html'; return; }
+      try {
+        await peticion('/api/pedidos', { metodo: 'POST', body: { items: Carrito.obtener() } });
+        Carrito.vaciar();
+        location.href = 'pedidos.html';
+      } catch (err) {
+        msg.style.color = 'red';
+        msg.textContent = err.message;
+      }
+    });
+
+    pintar();
+  </script>
+</body>
+</html>

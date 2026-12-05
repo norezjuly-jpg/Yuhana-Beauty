@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Yuhana Beauty</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <div id="nav-sesion"></div>
+  <main class="auth-box">
+    <h1>Crear cuenta</h1>
+    <form id="form-registro">
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="email" id="email" placeholder="Correo" required>
+      <input type="password" id="password" placeholder="Contraseña (mínimo 6)" minlength="6" required>
+      <button type="submit">Registrarme</button>
+      <p id="error" style="color:red"></p>
+    </form>
+    <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script>
+    document.getElementById('form-registro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const { token, user } = await peticion('/api/auth/registro', {
+          metodo: 'POST',
+          body: { nombre: nombre.value, email: email.value, password: password.value },
+        });
+        Sesion.guardar(token, user);
+        location.href = '../index.html';
+      } catch (err) { document.getElementById('error').textContent = err.message; }
+    });
+  </script>
+</body>
+</html>

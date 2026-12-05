@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión - Yuhana Beauty</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <div id="nav-sesion"></div>
+  <main class="auth-box">
+    <h1>Iniciar sesión</h1>
+    <form id="form-login">
+      <input type="email" id="email" placeholder="Correo" required>
+      <input type="password" id="password" placeholder="Contraseña" required>
+      <button type="submit">Entrar</button>
+      <p id="error" style="color:red"></p>
+    </form>
+    <p>¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script>
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const { token, user } = await peticion('/api/auth/login', {
+          metodo: 'POST',
+          body: { email: email.value, password: password.value },
+        });
+        Sesion.guardar(token, user);
+        location.href = user.rol === 'admin' ? 'admin.html' : '../index.html';
+      } catch (err) { document.getElementById('error').textContent = err.message; }
+    });
+  </script>
+</body>
+</html>

@@ -4,13 +4,19 @@ const express = require('express');
 const cors = require('cors');
 const conectarDB = require('./config/db');
 const productoRoutes = require('./routes/productoRoutes');
+const authRoutes = require('./routes/authRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 
 const app = express();
 
 // Middlewares
 app.use(cors());
 app.use(express.json());
+
+// Rutas
 app.use('/productos', productoRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/pedidos', orderRoutes);
 
 // aqui esta la Ruta principal de prueba
 app.get('/', (req, res) => {

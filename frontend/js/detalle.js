@@ -109,8 +109,32 @@ function mostrarDetalle(producto) {
         cantidad.value = 0;
         cantidad.disabled = true;
     }
+
+    // Botón "Agregar al carrito"
+    const boton = document.getElementById('agregarCarrito');
+    boton.disabled = producto.stock === 0;
+
+    boton.addEventListener('click', () => {
+        const cant = parseInt(cantidad.value, 10);
+
+        if (!Number.isInteger(cant) || cant < 1 || cant > producto.stock) {
+            alert(`Elige una cantidad entre 1 y ${producto.stock}.`);
+            return;
+        }
+
+        Carrito.agregar(producto, cant);
+        actualizarContador();
+
+        boton.textContent = '✓ Agregado';
+        setTimeout(() => { boton.textContent = 'Agregar al carrito'; }, 1500);
+    });
+}
+
+function actualizarContador() {
+    const contador = document.getElementById('contadorCarrito');
+    if (contador) contador.textContent = Carrito.cantidad();
 }
 
 // Cargar el producto seleccionado
 cargarDetalle();
-
+actualizarContador();

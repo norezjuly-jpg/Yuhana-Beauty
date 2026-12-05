@@ -27,11 +27,11 @@
         <nav class="navegacion">
             <a href="index.html">Inicio</a>
             <a href="#catalogo">Catálogo</a>
-            <a href="pages/mis-pedidos.html">Mis pedidos</a>
+            <a href="pages/pedidos.html">Mis pedidos</a>
         </nav>
 
         <div class="acciones">
-            <a href="pages/login.html">Mi cuenta</a>
+            <a href="pages/login.html" id="enlaceCuenta">Mi cuenta</a>
 
             <a href="pages/carrito.html" class="carrito">
                 🛍️ Carrito
@@ -143,7 +143,27 @@
 
     </footer>
 
+    <script src="js/api.js"></script>
     <script src="js/app.js"></script>
+    <script>
+        // Contador del carrito y enlace de cuenta según la sesión
+        (function () {
+            const contador = document.getElementById('contadorCarrito');
+            if (contador) contador.textContent = Carrito.cantidad();
+
+            const cuenta = document.getElementById('enlaceCuenta');
+            const usuario = Sesion.user();
+            if (cuenta && usuario) {
+                cuenta.textContent = 'Cerrar sesión (' + usuario.nombre + ')';
+                cuenta.href = '#';
+                cuenta.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    Sesion.cerrar();
+                    location.reload();
+                });
+            }
+        })();
+    </script>
 
 </body>
 </html>

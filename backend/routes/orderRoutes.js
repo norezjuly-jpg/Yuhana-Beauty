@@ -5,6 +5,6 @@ const { proteger, soloAdmin } = require('../middlewares/auth');
 router.post('/', proteger, crearPedido);
 router.get('/mis-pedidos', proteger, misPedidos);
 router.get('/', proteger, soloAdmin, todosLosPedidos);
-router.patch('/:id/estado', proteger, soloAdmin, cambiarEstado);
+router.put('/:id/estado', proteger, soloAdmin, cambiarEstado); 
 
 module.exports = router;

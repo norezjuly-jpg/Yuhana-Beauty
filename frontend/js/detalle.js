@@ -80,7 +80,10 @@ function mostrarDetalle(producto) {
 
     const imagen = document.getElementById('imagenProducto');
 
-    imagen.src = `../${producto.imagen}`;
+    imagen.src = /^https?:\/\//i.test(producto.imagen)
+    ? producto.imagen
+    : `../${producto.imagen}`;
+
     imagen.alt = producto.nombre;
 
     document.getElementById('categoriaProducto')
@@ -115,12 +118,25 @@ function mostrarDetalle(producto) {
     boton.disabled = producto.stock === 0;
 
     boton.addEventListener('click', () => {
-        const cant = parseInt(cantidad.value, 10);
+       const cant = Number(cantidad.value);
+       
+       const productoEnCarrito = Carrito.obtener().find(
+        item => item.producto === producto._id
+    );
+    
+    const cantidadActual = productoEnCarrito
+    ? productoEnCarrito.cantidad
+    : 0;
+    
+if (!Number.isInteger(cant) || cant < 1) {
+    alert('Introduce una cantidad válida.');
+    return;
+}
 
-        if (!Number.isInteger(cant) || cant < 1 || cant > producto.stock) {
-            alert(`Elige una cantidad entre 1 y ${producto.stock}.`);
-            return;
-        }
+if (cantidadActual + cant > producto.stock) {
+    alert('No puedes agregar más unidades de las disponibles.');
+    return;
+}
 
         Carrito.agregar(producto, cant);
         actualizarContador();
@@ -131,8 +147,11 @@ function mostrarDetalle(producto) {
 }
 
 function actualizarContador() {
-    const contador = document.getElementById('contadorCarrito');
-    if (contador) contador.textContent = Carrito.cantidad();
+    const contador = document.querySelector('.nav-carrito');
+
+    if (contador) {
+        contador.textContent = `🛍️ Carrito (${Carrito.cantidad()})`;
+    }
 }
 
 // Cargar el producto seleccionado

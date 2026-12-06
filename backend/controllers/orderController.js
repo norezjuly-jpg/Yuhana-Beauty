@@ -2,7 +2,7 @@
 const Order = require('../models/Order');
 
 exports.crearPedido = async (req, res) => {
-  const { items } = req.body;
+  const { items } = req.body || {};
   if (!Array.isArray(items) || !items.length) return res.status(400).json({ msg: 'Carrito vacío' });
 
   const descontados = [];
@@ -38,7 +38,45 @@ exports.todosLosPedidos = async (req, res) =>
   res.json(await Order.find().populate('usuario', 'nombre email').sort('-createdAt'));
 
 exports.cambiarEstado = async (req, res) => {
-  const pedido = await Order.findByIdAndUpdate(req.params.id, { estado: req.body.estado }, { new: true, runValidators: true });
-  if (!pedido) return res.status(404).json({ msg: 'Pedido no encontrado' });
-  res.json(pedido);
+    try {
+        const { estado } = req.body || {};
+
+        const estadosPermitidos = [
+            'pendiente',
+            'enviado',
+            'entregado'
+        ];
+
+        if (!estadosPermitidos.includes(estado)) {
+            return res.status(400).json({
+                msg: 'Estado de pedido no válido'
+            });
+        }
+
+        const pedido = await Order.findByIdAndUpdate(
+            req.params.id,
+            { estado },
+            { new: true, runValidators: true }
+        );
+
+        if (!pedido) {
+            return res.status(404).json({
+                msg: 'Pedido no encontrado'
+            });
+        }
+
+        res.json(pedido);
+
+    } catch (error) {
+        if (error.name === 'CastError' ||
+            error.name === 'ValidationError') {
+            return res.status(400).json({
+                msg: 'Datos del pedido no válidos'
+            });
+        }
+
+        res.status(500).json({
+            msg: 'Error al actualizar el pedido'
+        });
+    }
 };

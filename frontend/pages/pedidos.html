@@ -1,37 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis pedidos - Yuhana Beauty</title>
-  <link rel="stylesheet" href="../css/estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos - Yuhana Beauty</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/pedidos.css">
 </head>
-<body>
-  <div id="nav-sesion"></div>
-  <main class="auth-box">
-    <h1>Mis pedidos</h1>
-    <div id="pedidos">Cargando...</div>
-  </main>
-  <script src="../js/api.js"></script>
-  <script src="../js/navbar.js"></script>
-  <script>
-    (async () => {
-      const cont = document.getElementById('pedidos');
-      if (!Sesion.token()) { location.href = 'login.html'; return; }
-      try {
-        const pedidos = await peticion('/api/pedidos/mis-pedidos');
-        if (!pedidos.length) { cont.innerHTML = '<p>Aún no tienes pedidos.</p>'; return; }
-        cont.innerHTML = pedidos.map(p => `
-          <section class="pedido">
-            <h3>Pedido del ${new Date(p.createdAt).toLocaleDateString('es-DO')} — ${esc(p.estado)}</h3>
-            <ul>${p.items.map(i => `<li>${esc(i.nombre)} x${i.cantidad} — $${i.precio * i.cantidad}</li>`).join('')}</ul>
-            <strong>Total: $${p.total}</strong>
-          </section>`).join('');
-      } catch (err) {
-        cont.innerHTML = `<p style="color:red">${esc(err.message)}</p>`;
-        if (/Token|autenticado/i.test(err.message)) { Sesion.cerrar(); location.href = 'login.html'; }
-      }
-    })();
-  </script>
+
+<body class="pedidos-page">
+
+    <div id="nav-sesion"></div>
+
+    <main class="pedidos-contenedor">
+
+        <a href="../index.html" class="pedidos-volver">
+            ← Volver a la tienda
+        </a>
+
+        <h1 class="pedidos-titulo">Mis pedidos</h1>
+
+        <p class="pedidos-descripcion">
+            Consulta tus compras y mantente al tanto del estado
+            de tus pedidos.
+        </p>
+
+        <div id="pedidos" aria-live="polite">
+            Cargando tus pedidos...
+        </div>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/navbar.js"></script>
+
+    <script>
+
+        function formatoPrecio(valor) {
+            return 'RD$' + Number(valor).toLocaleString('es-DO', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        async function cargarMisPedidos() {
+
+            const cont = document.getElementById('pedidos');
+
+            if (!Sesion.token()) {
+                location.href = 'login.html';
+                return;
+            }
+
+            try {
+
+                const pedidos = await peticion('/pedidos/mis-pedidos');
+
+                if (!pedidos.length) {
+
+                    cont.innerHTML = `
+                        <div class="pedidos-vacio">
+                            <h2>🛍️ Aún no tienes pedidos</h2>
+                            <p>
+                                Explora nuestra colección y realiza
+                                tu primera compra.
+                            </p>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                cont.innerHTML = pedidos.map(p => {
+
+                    const estados = {
+                        pendiente: 'Pendiente',
+                        enviado: 'Enviado',
+                        entregado: 'Entregado'
+                    };
+
+                    const estado = Object.hasOwn(estados, p.estado)
+                        ? p.estado
+                        : 'desconocido';
+
+                    return `
+
+                        <article class="pedido">
+
+                            <div class="pedido-encabezado">
+
+                                <div>
+                                    <h3>
+                                        Pedido #${esc(p._id.slice(-8).toUpperCase())}
+                                    </h3>
+
+                                    <p class="pedido-fecha">
+                                        ${new Date(p.createdAt).toLocaleDateString('es-DO', {
+                                            day: 'numeric',
+                                            month: 'long',
+                                            year: 'numeric'
+                                        })}
+                                    </p>
+                                </div>
+
+                                <span class="pedido-estado estado-${estado}">
+                                    ${estados[estado] || 'Desconocido'}
+                                </span>
+
+                            </div>
+
+                            <div class="pedido-productos">
+
+                                ${p.items.map(i => `
+
+                                    <div class="pedido-item">
+
+                                        <div>
+                                            <h4>${esc(i.nombre)}</h4>
+
+                                            <p>
+                                                ${esc(i.cantidad)} unidades
+                                                × ${formatoPrecio(i.precio)}
+                                            </p>
+                                        </div>
+
+                                        <strong>
+                                            ${formatoPrecio(i.precio * i.cantidad)}
+                                        </strong>
+
+                                    </div>
+
+                                `).join('')}
+
+                            </div>
+
+                            <div class="pedido-total">
+
+                                <span>Total del pedido</span>
+
+                                <strong>
+                                    ${formatoPrecio(p.total)}
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+                    `;
+
+                }).join('');
+
+            } catch (err) {
+
+                cont.innerHTML = `
+                    <p class="pedidos-error">
+                        ${esc(err.message)}
+                    </p>
+                `;
+
+                if (/Token|autenticado/i.test(err.message)) {
+                    Sesion.cerrar();
+                    location.href = 'login.html';
+                }
+
+            }
+
+        }
+
+        cargarMisPedidos();
+
+    </script>
+
 </body>
 </html>

@@ -663,3 +663,102 @@ a:focus-visible, button:focus-visible {
         font-size: 32px;
     }
 }
+
+/* Barra de navegación compartida */
+
+.nav-compartida {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 22px 6%;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(111, 75, 126, 0.06);
+}
+
+/* Logo y eslogan */
+
+.nav-marca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    font-style: italic;
+    color: #6f4b7e;
+}
+
+.nav-eslogan {
+    color: #8e5aa8;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+/* Enlaces principales */
+
+.nav-enlaces,
+.nav-acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-compartida a {
+    text-decoration: none;
+    color: #6f4b7e;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-compartida a:hover {
+    color: #8e5aa8;
+}
+
+/* Usuario autenticado */
+
+.nav-usuario {
+    color: #6f4b7e;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Botón del carrito */
+
+.nav-compartida .nav-carrito {
+    background: #eadcf8;
+    color: #6f4b7e;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.nav-compartida .nav-carrito:hover {
+    background: #8e5aa8;
+    color: #ffffff;
+}
+
+/* Navegación adaptable */
+
+@media (max-width: 900px) {
+    .nav-compartida {
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .nav-enlaces,
+    .nav-acciones {
+        justify-content: center;
+        gap: 15px;
+    }
+}

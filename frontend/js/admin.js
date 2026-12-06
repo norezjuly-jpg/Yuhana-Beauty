@@ -1,5 +1,20 @@
 const API_URL = 'http://localhost:3000';
 
+// Verificar la sesión del administrador
+const usuarioAdmin = Sesion.user();
+
+if (!Sesion.token() || usuarioAdmin?.rol !== 'admin') {
+    window.location.replace('login.html');
+    throw new Error('Acceso administrativo requerido');
+}
+
+// aqui Cierra sesión
+document.getElementById('cerrarSesion')
+    .addEventListener('click', () => {
+        Sesion.cerrar();
+        window.location.replace('login.html');
+    });
+
 // Elementos del menú administrativo
 const botonesMenu = document.querySelectorAll(
     '.menu-item[data-seccion]'
@@ -317,7 +332,8 @@ formProducto.addEventListener('submit', async (evento) => {
         const respuesta = await fetch(url, {
          method: metodo,
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${Sesion.token()}`
             },
             body: JSON.stringify(producto)
         });
@@ -326,7 +342,7 @@ formProducto.addEventListener('submit', async (evento) => {
 
         if (!respuesta.ok) {
             throw new Error(
-                datos.mensaje || 'No se pudo guardar el producto'
+                datos.mensaje || datos.msg || 'No se pudo guardar el producto'
             );
         }
 
@@ -434,7 +450,10 @@ tablaProductos.addEventListener('click', async (evento) => {
         const respuesta = await fetch(
             `${API_URL}/productos/${encodeURIComponent(id)}`,
             {
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${Sesion.token()}`
+                }
             }
         );
 
@@ -442,7 +461,7 @@ tablaProductos.addEventListener('click', async (evento) => {
 
         if (!respuesta.ok) {
             throw new Error(
-                datos.mensaje || 'No se pudo eliminar el producto'
+                datos.mensaje || datos.msg || 'No se pudo eliminar el producto'
             );
         }
 
@@ -509,3 +528,147 @@ function mostrarNotificacion(mensaje, tipo = 'exito') {
         notificacion.remove();
     }, 5000);
 }
+
+// Obtener los pedidos desde la API
+async function cargarPedidos() {
+
+    const tablaPedidos = document.getElementById('tablaPedidos');
+
+    try {
+
+        const pedidos = await peticion('/pedidos');
+
+        document.getElementById('totalPedidos').textContent =
+            pedidos.length;
+
+        mostrarPedidos(pedidos);
+
+    } catch (error) {
+
+        tablaPedidos.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    No se pudieron cargar los pedidos.
+                </td>
+            </tr>
+        `;
+
+        mostrarNotificacion(error.message, 'error');
+
+    }
+}
+
+// Mostrar los pedidos en la tabla administrativa
+function mostrarPedidos(pedidos) {
+
+    const tablaPedidos = document.getElementById('tablaPedidos');
+
+    tablaPedidos.innerHTML = '';
+
+    if (pedidos.length === 0) {
+
+        tablaPedidos.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    No hay pedidos registrados.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    pedidos.forEach(pedido => {
+
+        const fila = document.createElement('tr');
+
+        fila.innerHTML = `
+            <td class="codigo-pedido"></td>
+            <td class="cliente-pedido"></td>
+            <td class="fecha-pedido"></td>
+            <td class="total-pedido"></td>
+            <td>
+                <select class="estado-pedido">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="enviado">Enviado</option>
+                    <option value="entregado">Entregado</option>
+                </select>
+            </td>
+            <td>
+                <button class="btn-actualizar-pedido">
+                    Actualizar
+                </button>
+            </td>
+        `;
+
+        fila.querySelector('.codigo-pedido').textContent =
+            '#' + pedido._id.slice(-8).toUpperCase();
+
+        fila.querySelector('.cliente-pedido').textContent =
+            pedido.usuario?.nombre || 'Cliente no disponible';
+
+        fila.querySelector('.fecha-pedido').textContent =
+            new Date(pedido.createdAt).toLocaleDateString('es-DO');
+
+        fila.querySelector('.total-pedido').textContent =
+            `RD$ ${Number(pedido.total).toFixed(2)}`;
+
+        fila.querySelector('.estado-pedido').value =
+            pedido.estado;
+
+        fila.querySelector('.btn-actualizar-pedido').dataset.id =
+            pedido._id;
+
+        tablaPedidos.appendChild(fila);
+
+    });
+}
+
+// Actualizar el estado de un pedido
+document.getElementById('tablaPedidos')
+    .addEventListener('click', async (evento) => {
+
+        const boton = evento.target.closest(
+            '.btn-actualizar-pedido'
+        );
+
+        if (!boton) return;
+
+        const id = boton.dataset.id;
+
+        const estado = boton.closest('tr')
+            .querySelector('.estado-pedido').value;
+
+        boton.disabled = true;
+        boton.textContent = 'Actualizando...';
+
+        try {
+
+            await peticion(
+                `/pedidos/${encodeURIComponent(id)}/estado`,
+                {
+                    metodo: 'PUT',
+                    body: { estado }
+                }
+            );
+
+            mostrarNotificacion(
+                'Estado del pedido actualizado correctamente.'
+            );
+
+            await cargarPedidos();
+
+        } catch (error) {
+
+            mostrarNotificacion(error.message, 'error');
+
+        } finally {
+
+            boton.disabled = false;
+            boton.textContent = 'Actualizar';
+
+        }
+    });
+
+    // Cargar los pedidos al iniciar el panel
+    cargarPedidos();

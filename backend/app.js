@@ -15,8 +15,8 @@ app.use(express.json());
 
 // Rutas
 app.use('/productos', productoRoutes);
-app.use('/api/auth', authRoutes);
-app.use('/api/pedidos', orderRoutes);
+app.use('/auth', authRoutes);
+app.use('/pedidos', orderRoutes);
 
 // aqui esta la Ruta principal de prueba
 app.get('/', (req, res) => {

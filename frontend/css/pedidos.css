@@ -1,0 +1,172 @@
+/* Historial de pedidos - Yuhana Beauty */
+
+.pedidos-page {
+    background: #fff5f8;
+    min-height: 100vh;
+}
+
+.pedidos-contenedor {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.pedidos-titulo {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #6f4b7e;
+    margin-bottom: 10px;
+}
+
+.pedidos-descripcion {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.pedidos-volver {
+    display: inline-block;
+    color: #8e5aa8;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+/* Tarjetas de pedidos */
+
+.pedido {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-top: 3px solid #8e5aa8;
+    box-shadow: 0 5px 20px rgba(111, 75, 126, 0.08);
+}
+
+.pedido-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eadcf8;
+}
+
+.pedido-encabezado h3 {
+    color: #6f4b7e;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.pedido-fecha {
+    color: #777;
+    font-size: 13px;
+}
+
+/* Estados de los pedidos */
+
+.pedido-estado {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.estado-pendiente {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.estado-enviado {
+    background: #eadcf8;
+    color: #6f4b7e;
+}
+
+.estado-entregado {
+    background: #e1f4e8;
+    color: #287a4b;
+}
+
+/* Productos de cada pedido */
+
+.pedido-productos {
+    padding: 15px 0;
+}
+
+.pedido-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+}
+
+.pedido-item h4 {
+    color: #6f4b7e;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.pedido-item p {
+    color: #777;
+    font-size: 13px;
+}
+
+.pedido-item strong {
+    color: #8e5aa8;
+}
+
+/* Total del pedido */
+
+.pedido-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eadcf8;
+    padding-top: 20px;
+    color: #6f4b7e;
+    font-weight: bold;
+}
+
+.pedido-total strong {
+    font-size: 22px;
+}
+
+/* Historial vacío */
+
+.pedidos-vacio {
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    padding: 50px 25px;
+    color: #6f4b7e;
+}
+
+.pedidos-vacio p {
+    color: #777;
+    margin-top: 12px;
+}
+
+.pedidos-error {
+    color: #b42318;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 768px) {
+    .pedidos-contenedor {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .pedidos-titulo {
+        font-size: 28px;
+    }
+
+    .pedido {
+        padding: 20px;
+    }
+}

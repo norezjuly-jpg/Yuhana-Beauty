@@ -1,0 +1,190 @@
+/* Diseño del carrito - Yuhana Beauty */
+
+.carrito-page {
+    background: #fff5f8;
+    min-height: 100vh;
+}
+
+.carrito-contenedor {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.carrito-titulo {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #6f4b7e;
+    margin-bottom: 10px;
+}
+
+.carrito-descripcion {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.carrito-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Productos del carrito */
+
+.item-carrito {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(111, 75, 126, 0.06);
+}
+
+.item-informacion h3 {
+    color: #6f4b7e;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.item-precio {
+    color: #8e5aa8;
+    font-weight: bold;
+}
+
+.item-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-cantidad button {
+    width: 32px;
+    height: 32px;
+    background: #eadcf8;
+    color: #6f4b7e;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.item-cantidad button:hover {
+    background: #8e5aa8;
+    color: white;
+}
+
+.btn-eliminar-carrito {
+    background: #fff0f3;
+    color: #b94a65;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+}
+
+.btn-eliminar-carrito:hover {
+    background: #f8dce5;
+}
+
+/* Resumen del pedido */
+
+.resumen-pedido {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(111, 75, 126, 0.08);
+}
+
+.resumen-pedido h2 {
+    font-family: Georgia, serif;
+    color: #6f4b7e;
+    margin-bottom: 25px;
+}
+
+.resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 18px 0;
+    color: #555;
+}
+
+.resumen-total {
+    border-top: 1px solid #eadcf8;
+    padding-top: 20px;
+    color: #6f4b7e;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#btn-confirmar {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #8e5aa8;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#btn-confirmar:hover {
+    background: #6f4b7e;
+}
+
+#btn-confirmar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.carrito-volver {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #8e5aa8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.carrito-vacio {
+    text-align: center;
+    background: white;
+    padding: 50px 20px;
+    border-radius: 18px;
+    color: #6f4b7e;
+}
+
+.carrito-vacio p {
+    color: #777;
+    margin-top: 12px;
+}
+
+#mensaje {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 15px;
+    color: #b42318;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 768px) {
+    .carrito-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .carrito-contenedor {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .carrito-titulo {
+        font-size: 28px;
+    }
+}

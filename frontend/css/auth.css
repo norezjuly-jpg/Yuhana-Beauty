@@ -1,0 +1,129 @@
+/* Diseño de inicio de sesión y registro */
+
+body.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff5f8, #eadcf8);
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.auth-page .auth-box {
+    width: 90%;
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 40px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px rgba(111, 75, 126, 0.12);
+}
+
+.auth-logo {
+    text-align: center;
+    color: #6f4b7e;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.auth-eslogan {
+    text-align: center;
+    color: #8e5aa8;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin: 10px 0 30px;
+}
+
+.auth-box h1 {
+    text-align: center;
+    color: #6f4b7e;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.auth-descripcion {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-box label {
+    color: #6f4b7e;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.auth-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #eadcf8;
+    border-radius: 10px;
+    background: #fff5f8;
+    font-size: 14px;
+}
+
+.auth-box input:focus {
+    outline: 2px solid #8e5aa8;
+}
+
+.auth-box button {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #8e5aa8;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.auth-box button:hover {
+    background: #6f4b7e;
+}
+
+.auth-box a {
+    color: #8e5aa8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-box a:hover {
+    text-decoration: underline;
+}
+
+.auth-enlace {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.auth-volver {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.auth-box #error {
+    color: #b42318;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .auth-page .auth-box {
+        padding: 25px;
+        margin: 30px auto;
+    }
+}

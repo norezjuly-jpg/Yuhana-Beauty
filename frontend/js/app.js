@@ -119,6 +119,38 @@ function mostrarProductos(productos) {
         tarjeta.querySelector('.btn-detalles').href =
             `pages/detalle.html?id=${encodeURIComponent(producto._id)}`;
 
+        // Agregar productos al carrito desde el catálogo
+        const botonCarrito = tarjeta.querySelector('.btn-carrito');
+        botonCarrito.disabled = producto.stock === 0;
+        
+        if (producto.stock === 0) {
+            botonCarrito.textContent = 'Producto agotado';
+        }
+        
+        botonCarrito.addEventListener('click', () => {
+            const productoEnCarrito = Carrito.obtener().find(
+                item => item.producto === producto._id
+            );
+            
+            const cantidadActual = productoEnCarrito
+            ? productoEnCarrito.cantidad
+            : 0;
+            
+            if (cantidadActual >= producto.stock) {
+                alert('Has alcanzado el límite de unidades disponibles.');
+                return;
+            }
+            
+            Carrito.agregar(producto, 1);
+            actualizarContador();
+            botonCarrito.textContent = '✓ Agregado al carrito';
+            botonCarrito.disabled = true;
+            setTimeout(() => {
+                botonCarrito.textContent = 'Agregar al carrito';
+                botonCarrito.disabled = false;
+            }, 1200);
+});    
+
         listaProductos.appendChild(tarjeta);
     });
 }
@@ -144,3 +176,21 @@ filtros.forEach(boton => {
 
 // Cargar productos al iniciar
 cargarProductos();
+
+// Actualizar el contador del carrito
+function actualizarContador() {
+
+    const contador = document.getElementById('contadorCarrito');
+
+    if (contador) {
+        contador.textContent = Carrito.cantidad();
+    }
+
+    const enlaceCarrito = document.querySelector('.nav-carrito');
+
+    if (enlaceCarrito) {
+        enlaceCarrito.textContent =
+            `🛍️ Carrito (${Carrito.cantidad()})`;
+    }
+
+}

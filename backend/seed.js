@@ -3,6 +3,7 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const Producto = require('./models/Producto');
 const User = require('./models/User');
+const Order = require('./models/Order');
 
 // Catálogo inicial de Yuhana Beauty
 const productos = [
@@ -122,6 +123,9 @@ async function ejecutarSeed() {
         for (const producto of productos) {
             await new Producto(producto).validate();
         }
+
+        // Limpiar la colección de pedidos
+        await Order.deleteMany({});
 
         // Limpiar la colección de productos
         await Producto.deleteMany({});

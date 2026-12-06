@@ -3,14 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yuhana Beauty</title>
+
+    <title>Yuhana Beauty | Realza tu esencia</title>
+
     <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
 
-    <h1>Yuhana Beauty</h1>
-    <p>Realza tu esencia.</p>
+    <!-- aqui esta la barra superior -->
+    <div class="barra-superior">
+        ✦ Descubre nuestra colección de maquillaje ✦
+    </div>
 
+    <!-- Encabezado -->
+    <header class="encabezado">
+
+        <a href="index.html" class="logo">
+            Yuhana Beauty
+            <span>Realza tu esencia</span>
+        </a>
+
+        <nav class="navegacion">
+            <a href="index.html">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="pages/pedidos.html">Mis pedidos</a>
+        </nav>
+
+        <div class="acciones">
+            <a href="pages/login.html" id="enlaceCuenta">Mi cuenta</a>
+
+            <a href="pages/carrito.html" class="carrito">
+                🛍️ Carrito
+                <span id="contadorCarrito">0</span>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- El Banner principal -->
+    <section class="banner">
+
+        <div class="banner-contenido">
+            <span class="etiqueta">BEAUTY & MAKEUP</span>
+
+            <h1>Realza tu esencia</h1>
+
+            <p>
+                Descubre nuestra colección de maquillaje
+                y encuentra los productos que acompañan
+                tu estilo y creatividad.
+            </p>
+
+            <a href="#catalogo" class="btn-principal">
+                Explorar catálogo
+            </a>
+        </div>
+
+        <div class="banner-imagen">
+            <img src="img/banner-maquillaje.jpg"
+                 alt="Colección de maquillaje Yuhana Beauty">
+        </div>
+
+    </section>
+
+    <!-- Presentación de la colección -->
+<section class="coleccion">
+
+    <div class="coleccion-texto">
+        <span>DESCUBRE YUHANA BEAUTY</span>
+
+        <h2>Una colección, infinitas posibilidades</h2>
+
+        <p>
+            Explora nuestra selección de maquillaje
+            y expresa tu creatividad con cada detalle.
+        </p>
+    </div>
+
+    <img src="img/coleccion-yuhana.png"
+         alt="Colección de diez productos Yuhana Beauty"
+         loading="lazy">
+
+</section>
+
+    <!-- Catálogo -->
+    <main id="catalogo" class="catalogo">
+
+        <div class="titulo-seccion">
+            <span>NUESTRA COLECCIÓN</span>
+            <h2>Nuestros productos</h2>
+            <p>Encuentra tus productos favoritos.</p>
+        </div>
+
+        <!-- Este es el Buscador -->
+        <div class="buscador">
+            <input type="search"
+                   id="buscador"
+                   placeholder="Buscar productos..."
+                   aria-label="Buscar productos">
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros" id="filtros">
+
+            <button class="filtro activo" data-categoria="">
+                Todos
+            </button>
+
+            <button class="filtro" data-categoria="Labiales">
+                Labiales
+            </button>
+
+            <button class="filtro" data-categoria="Rostro">
+                Rostro
+            </button>
+
+            <button class="filtro" data-categoria="Ojos">
+                Ojos
+            </button>
+
+        </div>
+
+        <!-- Productos cargados desde la API -->
+        <div id="listaProductos" class="lista-productos">
+            <p>Cargando productos...</p>
+        </div>
+
+    </main>
+
+    <!-- Pie de la página -->
+    <footer class="pie-pagina">
+
+        <h2>Yuhana Beauty</h2>
+
+        <p>Realza tu esencia</p>
+
+        <p>© 2026 Yuhana Beauty. Todos los derechos reservados.</p>
+
+    </footer>
+
+    <script src="js/api.js"></script>
     <script src="js/app.js"></script>
+    
+    <script>
+        // Contador del carrito y enlace de cuenta según la sesión
+        (function () {
+            const contador = document.getElementById('contadorCarrito');
+            if (contador) contador.textContent = Carrito.cantidad();
+
+            const cuenta = document.getElementById('enlaceCuenta');
+            const usuario = Sesion.user();
+            if (cuenta && usuario) {
+                cuenta.textContent = 'Cerrar sesión (' + usuario.nombre + ')';
+                cuenta.href = '#';
+                cuenta.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    Sesion.cerrar();
+                    location.reload();
+                });
+            }
+        })();
+    </script>
+
 </body>
 </html>

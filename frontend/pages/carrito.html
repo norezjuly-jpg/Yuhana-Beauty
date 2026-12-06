@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Yuhana Beauty</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/carrito.css">
+</head>
+
+<body class="carrito-page">
+
+    <div id="nav-sesion"></div>
+
+    <main class="carrito-contenedor">
+
+        <a href="../index.html" class="carrito-volver">
+            ← Continuar comprando
+        </a>
+
+        <h1 class="carrito-titulo">Mi carrito</h1>
+
+        <p class="carrito-descripcion">
+            Revisa tus productos favoritos antes de finalizar tu pedido.
+        </p>
+
+        <div class="carrito-layout">
+
+            <!-- Productos seleccionados -->
+            <section id="lista"></section>
+
+            <!-- Resumen de la compra -->
+            <aside class="resumen-pedido">
+
+                <h2>Resumen del pedido</h2>
+
+                <div class="resumen-fila">
+                    <span>Productos</span>
+                    <span id="cantidad-total">0 unidades</span>
+                </div>
+
+                <div class="resumen-fila">
+                    <span>Subtotal</span>
+                    <span id="subtotal">RD$0.00</span>
+                </div>
+
+                <div class="resumen-fila resumen-total">
+                    <span>Total</span>
+                    <span id="total">RD$0.00</span>
+                </div>
+
+                <button id="btn-confirmar">
+                    Confirmar pedido
+                </button>
+
+                <p id="mensaje" role="alert"></p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/navbar.js"></script>
+
+    <script>
+
+        const lista = document.getElementById('lista');
+        const msg = document.getElementById('mensaje');
+        const btnConfirmar = document.getElementById('btn-confirmar');
+
+        let procesando = false;
+
+        function formatoPrecio(valor) {
+            return 'RD$' + Number(valor).toLocaleString('es-DO', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // Mostrar los productos del carrito
+        function pintar() {
+
+            const items = Carrito.obtener();
+
+            document.getElementById('cantidad-total').textContent =
+                Carrito.cantidad() + ' unidades';
+
+            document.getElementById('subtotal').textContent =
+                formatoPrecio(Carrito.total());
+
+            document.getElementById('total').textContent =
+                formatoPrecio(Carrito.total());
+
+            const contador = document.querySelector('#nav-sesion');
+
+            if (contador) {
+                const enlace = contador.querySelector('a[href$="carrito.html"]');
+
+                if (enlace) {
+                    enlace.textContent = `🛒 Carrito (${Carrito.cantidad()})`;
+                }
+            }
+
+            btnConfirmar.disabled = items.length === 0 || procesando;
+
+            if (!items.length) {
+
+                lista.innerHTML = `
+                    <div class="carrito-vacio">
+                        <h2>🛍️ Tu carrito está vacío</h2>
+                        <p>
+                            Explora nuestra colección y agrega
+                            tus productos favoritos.
+                        </p>
+                    </div>
+                `;
+
+                return;
+            }
+
+            lista.innerHTML = items.map(i => `
+
+                <article class="item-carrito">
+
+                    <div class="item-informacion">
+                        <h3>${esc(i.nombre)}</h3>
+
+                        <p class="item-precio">
+                            ${formatoPrecio(i.precio)}
+                        </p>
+                    </div>
+
+                    <div class="item-cantidad">
+
+                        <button
+                            data-acc="menos"
+                            data-id="${esc(i.producto)}"
+                            aria-label="Disminuir cantidad">
+                            −
+                        </button>
+
+                        <span>${esc(i.cantidad)}</span>
+
+                        <button
+                            data-acc="mas"
+                            data-id="${esc(i.producto)}"
+                            aria-label="Aumentar cantidad">
+                            +
+                        </button>
+
+                    </div>
+
+                    <strong class="item-precio">
+                        ${formatoPrecio(i.precio * i.cantidad)}
+                    </strong>
+
+                    <button
+                        class="btn-eliminar-carrito"
+                        data-acc="quitar"
+                        data-id="${esc(i.producto)}">
+                        Eliminar
+                    </button>
+
+                </article>
+
+            `).join('');
+
+        }
+
+        // Modificar las cantidades o eliminar productos
+        lista.addEventListener('click', (e) => {
+
+            if (procesando) return;
+
+            const boton = e.target.closest('button');
+
+            if (!boton) return;
+
+            const id = boton.dataset.id;
+
+            if (boton.dataset.acc === 'mas') {
+                Carrito.cambiar(id, 1);
+            }
+
+            if (boton.dataset.acc === 'menos') {
+                Carrito.cambiar(id, -1);
+            }
+
+            if (boton.dataset.acc === 'quitar') {
+                Carrito.quitar(id);
+            }
+
+            msg.textContent = '';
+
+            pintar();
+
+        });
+
+        // Confirmar el pedido
+        btnConfirmar.addEventListener('click', async () => {
+
+            if (procesando || !Carrito.obtener().length) return;
+
+            if (!Sesion.token()) {
+                location.href = 'login.html';
+                return;
+            }
+
+            procesando = true;
+            btnConfirmar.disabled = true;
+            btnConfirmar.textContent = 'Procesando pedido...';
+            msg.textContent = '';
+
+            try {
+
+                await peticion('/pedidos', {
+                    metodo: 'POST',
+                    body: {
+                        items: Carrito.obtener()
+                    }
+                });
+
+                Carrito.vaciar();
+
+                location.href = 'pedidos.html';
+
+            } catch (err) {
+
+                msg.textContent = err.message;
+
+            } finally {
+
+                procesando = false;
+                btnConfirmar.textContent = 'Confirmar pedido';
+
+                pintar();
+
+            }
+
+        });
+
+        pintar();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Yuhana Beauty</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-box">
+
+        <div class="auth-logo">Yuhana Beauty</div>
+        <p class="auth-eslogan">REALZA TU ESENCIA</p>
+
+        <h1>¡Bienvenida!</h1>
+
+        <p class="auth-descripcion">
+            Inicia sesión para continuar disfrutando de nuestra tienda.
+        </p>
+
+        <form id="form-login">
+
+            <label for="email">Correo electrónico</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Ingresa tu correo electrónico"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Contraseña</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Ingresa tu contraseña"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Iniciar sesión</button>
+
+            <p id="error" role="alert"></p>
+
+        </form>
+
+        <p class="auth-enlace">
+            ¿No tienes cuenta?
+            <a href="registro.html">Regístrate</a>
+        </p>
+
+        <a href="../index.html" class="auth-volver">
+            ← Volver a la tienda
+        </a>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+
+    <script>
+        document.getElementById('form-login')
+            .addEventListener('submit', async (e) => {
+
+                e.preventDefault();
+
+                const error = document.getElementById('error');
+                const boton = e.currentTarget.querySelector('button');
+
+                error.textContent = '';
+                boton.disabled = true;
+                boton.textContent = 'Iniciando sesión...';
+
+                try {
+
+                    const { token, user } = await peticion('/auth/login', {
+                        metodo: 'POST',
+                        body: {
+                            email: document.getElementById('email').value.trim(),
+                            password: document.getElementById('password').value
+                        }
+                    });
+
+                    Sesion.guardar(token, user);
+
+                    location.href = user.rol === 'admin'
+                        ? 'admin.html'
+                        : '../index.html';
+
+                } catch (err) {
+
+                    error.textContent = err.message;
+
+                } finally {
+
+                    boton.disabled = false;
+                    boton.textContent = 'Iniciar sesión';
+
+                }
+            });
+    </script>
+
+</body>
+</html>
